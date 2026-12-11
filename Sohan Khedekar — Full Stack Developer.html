@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sohan Khedekar — Full Stack Developer</title>
+<meta name="claude:search" content="An animated developer portfolio website styled like an amber terminal. Floating code symbols drift behind the page, an animated cartoon developer types at a laptop beside a live terminal, and visitors scroll through skills, a pinned horizontal project gallery, a detailed experience timeline and contact links. Graphite and amber palette with GSAP animations, built with React.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1A1916;--bg2:#24221E;--ink:#F1EADB;--mute:#BDB4A2;--amb:#FFB000;--teal:#2EC4B6;--red:#FF6B4A;--line:rgba(241,234,219,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#EFE8D8;--bg2:#F8F3E8;--ink:#1A1916;--mute:#5A5345;--amb:#B86E00;--teal:#0F7F74;--red:#C2410C;--line:rgba(26,25,22,.16);color-scheme:light}}
+:root[data-theme="light"]{--bg:#EFE8D8;--bg2:#F8F3E8;--ink:#1A1916;--mute:#5A5345;--amb:#B86E00;--teal:#0F7F74;--red:#C2410C;--line:rgba(26,25,22,.16);color-scheme:light}
+:root[data-theme="dark"]{--bg:#1A1916;--bg2:#24221E;--ink:#F1EADB;--mute:#BDB4A2;--amb:#FFB000;--teal:#2EC4B6;--red:#FF6B4A;--line:rgba(241,234,219,.15);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1.06rem/1.7 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+a{color:inherit}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.wrap{width:min(1160px,90vw);margin:0 auto}
+.bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--amb);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:30;color:var(--amb);font:700 22px "JetBrains Mono",monospace;margin:-14px 0 0 -10px}
+@media (pointer:coarse){.cur{display:none}}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;align-items:center;padding:5rem 0 3rem}
+.hero .ch{display:inline-block}
+.hero h1{font-size:clamp(3.2rem,9vw,7.5rem)}
+.hero h1 .a{color:var(--amb)}
+.tagline{color:var(--teal);font-size:1rem;margin-bottom:1rem}
+.hero p{max-width:34rem;color:var(--mute);font-size:1.18rem;margin:1.4rem 0 2rem}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:12px;background:var(--amb);color:#1A1916;font-weight:800;text-decoration:none}
+.btn.o{background:none;border:2px solid var(--ink);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.stage{display:grid;gap:1rem;justify-items:center}
+.term{width:100%;max-width:430px;background:#0F0E0C;color:#E9E2D0;border-radius:14px;border:1px solid var(--line);font:400 .88rem/1.7 "JetBrains Mono",monospace;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.term .top{display:flex;gap:6px;padding:.6rem .8rem;background:#2A2824}
+.term .top i{width:11px;height:11px;border-radius:50%;background:#FF6B4A}.term .top i+i{background:#FFB000}.term .top i+i+i{background:#2EC4B6}
+.term pre{padding:1rem;min-height:170px;white-space:pre-wrap}
+.term .k{color:#FFB000}.term .g{color:#2EC4B6}
+.caret{display:inline-block;width:8px;height:1em;background:#FFB000;vertical-align:-2px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+section{padding:6.5rem 0}
+h2{font-size:clamp(2.3rem,6vw,4.4rem);margin-bottom:2.5rem}
+h2 .ch{display:inline-block}
+h2 small{display:block;font:400 1rem "JetBrains Mono",monospace;color:var(--teal);letter-spacing:0;margin-bottom:.6rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about .txt p{color:var(--mute);font-size:1.15rem;margin-bottom:1rem}
+.grp{padding:1.3rem 0;border-top:1px solid var(--line)}
+.grp h3{font-size:1.05rem;color:var(--amb);margin-bottom:.7rem}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pills i{font:400 .85rem "JetBrains Mono",monospace;font-style:normal;padding:.3rem .7rem;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+@media (max-width:800px){.about{grid-template-columns:1fr}}
+.mq{overflow:hidden;padding:1rem 0;white-space:nowrap;background:var(--amb);color:#1A1916}
+.mq.r{background:var(--teal)}
+.mq div{display:inline-flex;gap:2.2rem;font:700 clamp(1.1rem,2.6vw,1.8rem) "JetBrains Mono",monospace}
+.work{overflow:hidden}
+.track{display:flex;gap:1.8rem;width:max-content;padding:0 5vw}
+.card{width:min(420px,86vw);padding:2rem;border-radius:18px;background:var(--bg2);border:1px solid var(--line);border-top:6px solid var(--amb);display:flex;flex-direction:column;gap:.9rem}
+.card:nth-child(even){border-top-color:var(--teal)}
+.card h3{font-size:1.5rem}
+.card small{font:700 .85rem "JetBrains Mono",monospace;color:var(--red)}
+.card p{color:var(--mute)}
+.card ul{color:var(--mute);padding-left:1.1rem;font-size:.97rem}
+.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.6rem}
+.tags i{font:400 .78rem "JetBrains Mono",monospace;font-style:normal;padding:.2rem .6rem;border-radius:6px;border:1px solid var(--line)}
+@media (max-width:799px){.track{flex-direction:column;width:auto}.card{width:100%}}
+.tl{position:relative;padding-left:2.6rem;display:grid;gap:2rem}
+.tl .ln{position:absolute;left:9px;top:0;bottom:0;width:3px;background:var(--amb);transform-origin:top}
+.job{position:relative;padding:1.6rem;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.job:before{content:"";position:absolute;left:-2.6rem;top:1.8rem;width:21px;height:21px;border-radius:5px;background:var(--teal);box-shadow:0 0 0 5px var(--bg)}
+.job h3{font-size:1.3rem}.job em{display:block;font:700 .85rem "JetBrains Mono",monospace;color:var(--amb);font-style:normal;margin:.4rem 0 .7rem}
+.job ul{color:var(--mute);padding-left:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;margin-top:4rem}
+.stats div{padding:1.4rem;border-radius:16px;border:2px solid var(--line);color:var(--mute)}
+.stats strong{display:block;font-size:3.2rem;font-weight:800;color:var(--amb);line-height:1.1}
+.contact{text-align:center}
+.contact h2{font-size:clamp(2.6rem,9vw,6.5rem)}
+.contact p{color:var(--mute);margin:-1rem auto 2rem;max-width:32rem}
+.tog{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:25;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;align-content:center;gap:1.2rem;overflow:hidden;padding:1rem}
+.scene{position:relative;width:min(900px,96vw,140vh);aspect-ratio:900/560;transform-origin:50% 33.04%}
+.scene svg{display:block}
+.scr{position:absolute;left:27.78%;top:10.71%;width:44.44%;height:44.64%;opacity:0;background:#0F0E0C;border-radius:4px;overflow:hidden;color:#E9E2D0}
+.boot{padding:4%;font:400 clamp(7px,1.3vw,13px)/1.6 "JetBrains Mono",monospace}.boot .ok{color:#2EC4B6}
+.prev{position:absolute;inset:0;opacity:0;padding:6%;background:#1A1916;display:flex;flex-direction:column;gap:4%}
+.prev b{font-size:clamp(12px,3.4vw,34px);color:#FFB000;line-height:1}
+.prev span{font:400 clamp(6px,1.1vw,11px) "JetBrains Mono",monospace;color:#2EC4B6}
+.pl{display:flex;gap:4%;margin-top:auto;height:38%}.pl i{flex:1;border-radius:6px;background:#24221E;border-top:3px solid #FFB000}
+.hint{font:700 1rem "JetBrains Mono",monospace;padding:.8rem 1.4rem;border-radius:12px;border:2px solid var(--amb);background:none;color:var(--ink);cursor:pointer;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,176,0,.18)}}
+.ring{animation:ring 1.6s infinite;transform-box:view-box;transform-origin:760px 215px}
+@keyframes ring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.steam{animation:st 2.4s infinite ease-in-out}.steam+.steam{animation-delay:.8s}
+@keyframes st{0%{transform:translateY(6px);opacity:0}50%{opacity:.7}100%{transform:translateY(-14px);opacity:0}}
+.cone{animation:fl 4s infinite}@keyframes fl{50%{opacity:.22}}
+.pbtn{cursor:pointer;outline:none}.pbtn:focus-visible .ring{stroke:#2EC4B6}
+.exitf{position:fixed;right:1rem;top:calc(1rem + env(safe-area-inset-top,0px));z-index:25;padding:.6rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 .9rem "JetBrains Mono",monospace;cursor:pointer}
+button.btn{font:inherit;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#bg,.cur{display:none}.ring,.steam,.cone,.hint{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+try{const t=localStorage.getItem('t');if(t)document.documentElement.dataset.theme=t}catch(e){}
+const html=htm.bind(React.createElement),{useEffect,useRef,useState}=React;
+gsap.registerPlugin(ScrollTrigger);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const groups=[["Frontend",["React.js","Next.js","Redux","AngularJS","Tailwind CSS","HTML/CSS"]],["Backend & databases",["Node.js","Express","REST APIs","JWT auth","RBAC","MongoDB aggregations","PostgreSQL","SQL stored procedures","Socket.io"]],["Mobile",["Flutter","Dart","Android","Fingerprint SDK","Native integration"]],["Cloud & automation",["AWS EC2","AWS S3","Vercel","Supabase","Domains & hosting","Meta/WhatsApp API","XLSX automation","MIS reporting","Python","Git"]]];
+const skills=groups.flatMap(g=>g[1]);
+const projects=[
+["UCS CRM Web Panel","2026 · Enterprise CRM","An admin platform that runs a sales team end to end.",["Role-based access for admins, managers and agents","Lead tracking with automated workflow stages","MIS analytics dashboards and exports"],"React,Node.js,Express,PostgreSQL,RBAC"],
+["Beneficiary Registration App","Flutter · Android","A registration app built for blind beneficiaries.",["Fingerprint scanner hardware and SDK integration","Accessibility-first screens and flows","Secure sync with the backend over REST"],"Flutter,Dart,Biometrics,REST"],
+["Attendance & Field Suite","Mobile app suite","Three apps that keep field teams on track.",["Employee attendance with authentication","Telecaller lead management","Automated payment reminders"],"Flutter,Dart,REST,Auth"],
+["Neuberg Admin Panel","2024 · Pharma","Admin management system for a pharma business.",["Secure REST APIs with role checks","Redux state across complex screens","Admin dashboards for daily operations"],"React,Redux,Node.js,MongoDB"],
+["CAN Image Media Tech","2024 · Vendor billing","Billing platform that turns vendor files into cost reports.",["Multi-file uploads with Multer","Automated XLSX parsing on the server","Cost MIS reporting"],"Node.js,Express,Multer,Excel"],
+["TrendKart","2026 · E-commerce","Deal discovery platform with affiliate aggregation.",["Affiliate API deal aggregation","Admin panel to manage listings","Next.js with Tailwind UI"],"Next.js,MongoDB,Tailwind"]];
+const jobs=[
+["Senior Full Stack Developer","Being Sevak Pvt. Ltd. · Kandivali · May 2026 – present",["Lead full stack development and maintenance of the Being Sevak platform and the MANN Project (React, Next.js, Node, Express)","Built an enterprise CRM admin panel with RBAC, JWT authentication and reporting dashboards","Deployed the Ashray NGO website and manage hosting, domains and deployment pipelines","Built automation: server-side XLSX parsing, Flutter apps and WhatsApp Business API webhooks"]],
+["Junior Software Developer","Maventra Pvt. Ltd. · Vidyavihar · Dec 2024 – Jul 2025",["Developed core modules for Election Ballot Link and flagship products with React, AngularJS, Node and Express","Improved query performance using MongoDB aggregations and SQL stored procedures"]],
+["Full Stack Developer","Vervali Systems · Vasai · Dec 2023 – Dec 2024",["Led MERN backend development and Redux state architecture for client apps","Built secure REST APIs with role-based access","Automated vendor file processing"]],
+["MERN Stack Developer, Intern","Vervali Systems · Vasai · Oct 2023 – Dec 2023",["Built interactive React components","Created supporting Node/Express REST microservices"]]];
+const cmds=[["$ ","npm run build"],["✓ ","compiled 214 modules in 3.1s"],["$ ","git push origin main"],["$ ","pm2 deploy aws-ec2"],["✓ ","live on production"]];
+const Split=({t})=>[...t].map((c,i)=>html`<span key=${i} className="ch">${c===' '?'\u00a0':c}</span>`);
+
+function CodeField(){
+ const ref=useRef();
+ useEffect(()=>{
+  if(RM)return;const c=ref.current,x=c.getContext('2d');let w,h,raf,m={x:-999,y:-999};
+  const G=['</>','{ }','=>','( )','[ ]','npm','git','SQL','API','AWS','JWT','&&','#','dart','node','++',';','fn'];
+  const P=Array.from({length:46},(_,i)=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0006,vy:-(.0002+Math.random()*.0006),g:G[i%G.length],s:12+Math.random()*16,r:Math.random()*6,vr:(Math.random()-.5)*.01}));
+  const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight};rs();addEventListener('resize',rs);
+  const pm=e=>{m={x:e.clientX,y:e.clientY}};addEventListener('pointermove',pm);
+  const draw=()=>{x.clearRect(0,0,w,h);const cs=getComputedStyle(document.documentElement),a=cs.getPropertyValue('--amb'),t=cs.getPropertyValue('--teal');
+   P.forEach((p,i)=>{p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+1)%1;p.r+=p.vr;let px=p.x*w,py=p.y*h,d=Math.hypot(px-m.x,py-m.y)||1;
+    if(d<160){px+=(px-m.x)/d*40;py+=(py-m.y)/d*40}p.sx=px;p.sy=py;
+    x.save();x.translate(px,py);x.rotate(Math.sin(p.r)*.4);x.globalAlpha=.32;x.fillStyle=i%3?a:t;x.font=`700 ${p.s}px JetBrains Mono,monospace`;x.fillText(p.g,0,0);x.restore()});
+   x.globalAlpha=.12;x.strokeStyle=t;x.setLineDash([4,6]);
+   for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].sx-P[j].sx,P[i].sy-P[j].sy);if(d<150){x.beginPath();x.moveTo(P[i].sx,P[i].sy);x.lineTo(P[i].sx,P[j].sy);x.lineTo(P[j].sx,P[j].sy);x.stroke()}}
+   x.setLineDash([]);x.globalAlpha=1;raf=requestAnimationFrame(draw)};draw();
+  return()=>{cancelAnimationFrame(raf);removeEventListener('pointermove',pm)}},[]);
+ return html`<canvas id="bg" ref=${ref}/>`;
+}
+
+function Dev(){
+ return html`<svg viewBox="0 0 300 220" width="100%" style=${{maxWidth:360}} role="img" aria-label="Cartoon developer typing on a laptop">
+  <ellipse cx="150" cy="210" rx="120" ry="8" fill="currentColor" opacity=".12"/>
+  <g className="dv-body"><path d="M95 200 Q100 130 150 125 Q200 130 205 200Z" fill="#2EC4B6"/>
+   <g className="dv-head"><circle cx="150" cy="88" r="34" fill="#C98B5E"/><path d="M116 82 Q118 48 152 50 Q186 50 184 84 Q172 64 150 68 Q128 66 116 82Z" fill="#1A1916"/>
+    <g className="dv-eyes"><circle cx="138" cy="92" r="4" fill="#1A1916"/><circle cx="162" cy="92" r="4" fill="#1A1916"/></g>
+    <rect x="128" y="85" width="20" height="14" rx="4" fill="none" stroke="#1A1916" stroke-width="2.5"/><rect x="152" y="85" width="20" height="14" rx="4" fill="none" stroke="#1A1916" stroke-width="2.5"/><line x1="148" y1="91" x2="152" y2="91" stroke="#1A1916" stroke-width="2.5"/>
+    <path d="M142 108 Q150 114 158 108" stroke="#1A1916" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>
+  <path className="dv-l" d="M110 170 L118 192" stroke="#C98B5E" stroke-width="12" stroke-linecap="round"/>
+  <path className="dv-r" d="M190 170 L182 192" stroke="#C98B5E" stroke-width="12" stroke-linecap="round"/>
+  <path d="M80 200 L220 200 L232 210 L68 210Z" fill="#3A3833"/><path d="M98 200 L110 150 L190 150 L202 200Z" fill="#4A4740"/>
+  <circle cx="150" cy="176" r="6" fill="#FFB000"/>
+  <g className="dv-bub" opacity="0"><rect x="208" y="30" width="78" height="36" rx="10" fill="#FFB000"/><text x="247" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="16" fill="#1A1916">{ ok }</text></g>
+ </svg>`;
+}
+
+function Terminal(){
+ const [out,setOut]=useState('');
+ useEffect(()=>{let i=0,j=0,buf='',t;
+  const tick=()=>{if(i>=cmds.length){t=setTimeout(()=>{i=0;j=0;buf='';setOut('');tick()},2200);return}
+   const [p,s]=cmds[i];if(j===0)buf+=p;if(j<s.length){buf+=s[j++];setOut(buf);t=setTimeout(tick,RM?0:45)}else{buf+='\n';i++;j=0;setOut(buf);t=setTimeout(tick,500)}};
+  tick();return()=>clearTimeout(t)},[]);
+ const lines=out.split('\n').map((l,k)=>html`<span key=${k} className=${l.startsWith('✓')?'g':''}>${l.startsWith('$')?html`<b className="k">$</b>${l.slice(1)}`:l}${'\n'}</span>`);
+ return html`<div className="term"><div className="top"><i/><i/><i/></div><pre>${lines}<span className="caret"/></pre></div>`;
+}
+
+function Intro({mode,onDone}){
+ const r=useRef(),[on,setOn]=useState(mode==='exit');
+ const q=s=>r.current.querySelectorAll(s);
+ const zv=()=>{const s=r.current.querySelector('.scene'),w=s.offsetWidth,h=s.offsetHeight;return{scale:Math.max(innerWidth/(w*400/900),innerHeight/(h*250/560))*1.06,y:h*95/560}};
+ const power=()=>{if(on)return;setOn(true);const z=zv();
+  const tl=gsap.timeline({onComplete:onDone});
+  tl.to(q('.hint'),{opacity:0,duration:.3})
+   .to(q('.led'),{attr:{fill:'#2EC4B6'},duration:.15},0)
+   .to(q('.pwr'),{attr:{fill:'#FFB000'},duration:.15},0)
+   .set(q('.boot'),{opacity:1})
+   .to(q('.scr'),{opacity:1,duration:.25})
+   .fromTo(q('.boot div'),{opacity:0},{opacity:1,stagger:.22,duration:.05})
+   .to(q('.boot'),{opacity:0,duration:.25},'+=.35')
+   .fromTo(q('.prev'),{opacity:0,scale:.92},{opacity:1,scale:1,duration:.5,ease:'back.out(2)'})
+   .to(q('.scene'),{scale:z.scale,y:z.y,duration:1.5,ease:'power3.in'},'+=.5')
+   .to(r.current,{opacity:0,duration:.35},'-=.25');
+  if(RM)tl.progress(1)};
+ useEffect(()=>{if(mode!=='exit')return;const z=zv();
+  gsap.set(q('.scr'),{opacity:1});gsap.set(q('.prev'),{opacity:1});gsap.set(q('.boot'),{opacity:0});gsap.set(q('.hint'),{opacity:0});gsap.set(q('.led'),{attr:{fill:'#2EC4B6'}});gsap.set(q('.pwr'),{attr:{fill:'#FFB000'}});
+  const tl=gsap.timeline({onComplete:()=>setOn(false)});
+  tl.fromTo(r.current,{opacity:0},{opacity:1,duration:.3})
+   .fromTo(q('.scene'),{scale:z.scale,y:z.y},{scale:1,y:0,duration:1.5,ease:'power3.out'},0)
+   .to(q('.prev'),{opacity:0,duration:.4},'+=.6')
+   .to(q('.scr'),{opacity:0,duration:.3})
+   .to(q('.led'),{attr:{fill:'#555'},duration:.2},'<')
+   .to(q('.pwr'),{attr:{fill:'#5A5752'},duration:.2},'<')
+   .to(q('.hint'),{opacity:1,duration:.4});
+  if(RM)tl.progress(1);return()=>tl.kill()},[]);
+ return html`<div className="intro" ref=${r}><div className="scene">
+  <svg viewBox="0 0 900 560" width="100%" height="100%">
+   <rect x="40" y="40" width="170" height="140" rx="6" fill="#24384A" stroke="#3A3833" stroke-width="8"/>
+   <circle cx="170" cy="75" r="12" fill="#FFB000"/>
+   <path d="M44 176 V140 H64 V120 H82 V150 H100 V108 H118 V132 H140 V100 H156 V138 H176 V126 H206 V176Z" fill="#152330"/>
+   <rect x="690" y="112" width="175" height="8" fill="#7A5532"/>
+   <rect x="700" y="70" width="14" height="42" fill="#2EC4B6"/><rect x="716" y="78" width="12" height="34" fill="#FFB000"/><rect x="730" y="66" width="16" height="46" fill="#FF6B4A"/><rect x="748" y="80" width="12" height="32" fill="#BDB4A2"/>
+   <path d="M820 112 L826 88 H850 L856 112Z" fill="#C2410C"/><path d="M838 88 Q820 60 812 66 M838 88 Q838 52 846 50 M838 88 Q858 62 866 70" stroke="#2EC4B6" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <polygon className="cone" points="128,270 172,280 230,400 40,400" fill="#FFB000" opacity=".12"/>
+   <ellipse cx="100" cy="396" rx="34" ry="7" fill="#3A3833"/><path d="M100 396 L88 310 L140 262" stroke="#3A3833" stroke-width="7" fill="none"/><polygon points="128,246 172,268 160,286 116,262" fill="#FFB000"/>
+   <path className="steam" d="M184 340 q-6 -10 0 -20 q6 -10 0 -20" stroke="#BDB4A2" stroke-width="3" fill="none"/><path className="steam" d="M200 340 q-6 -10 0 -20 q6 -10 0 -20" stroke="#BDB4A2" stroke-width="3" fill="none"/>
+   <rect x="172" y="352" width="40" height="48" rx="6" fill="#FF6B4A"/><path d="M212 364 h10 a8 8 0 0 1 0 22 h-10" stroke="#FF6B4A" stroke-width="6" fill="none"/>
+   <rect x="235" y="45" width="430" height="280" rx="14" fill="#2A2824"/><rect x="250" y="60" width="400" height="250" rx="4" fill="#0F0E0C"/><circle cx="450" cy="52" r="3" fill="#555"/>
+   <rect x="432" y="325" width="36" height="45" fill="#3A3833"/><rect x="395" y="368" width="110" height="12" rx="6" fill="#3A3833"/>
+   <rect x="20" y="400" width="860" height="22" rx="4" fill="#7A5532"/><rect x="50" y="422" width="22" height="138" fill="#5E4128"/><rect x="828" y="422" width="22" height="138" fill="#5E4128"/>
+   <rect x="320" y="384" width="260" height="16" rx="4" fill="#3A3833"/><path d="M332 392 H568" stroke="#5A5752" stroke-width="6" stroke-dasharray="12 4"/>
+   <ellipse cx="620" cy="394" rx="14" ry="7" fill="#3A3833"/>
+   <rect x="700" y="170" width="120" height="230" rx="10" fill="#2A2824" stroke="#3A3833" stroke-width="3"/>
+   <path d="M720 300 H800 M720 316 H800 M720 332 H800 M720 348 H800 M720 364 H800" stroke="#3A3833" stroke-width="5"/>
+   <circle className="led" cx="760" cy="252" r="5" fill="#555"/>
+   <text x="760" y="278" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#BDB4A2">PWR</text>
+   <g className="pbtn" role="button" tabIndex="0" aria-label="Power on the computer" onClick=${power} onKeyDown=${e=>(e.key==='Enter'||e.key===' ')&&power()}>
+    <circle className="ring" cx="760" cy="215" r="22" fill="none" stroke="#FFB000" stroke-width="3"/>
+    <circle className="pwr" cx="760" cy="215" r="16" fill="#5A5752" stroke="#FFB000" stroke-width="3"/>
+    <path d="M754 209 a9 9 0 1 0 12 0 M760 204 V215" stroke="#1A1916" stroke-width="3" fill="none" stroke-linecap="round"/>
+   </g>
+  </svg>
+  <div className="scr"><div className="boot"><div>SK-BIOS v3.0 … ok</div><div>Memory check … 32 GB</div><div>Loading node_modules …</div><div>Mounting /portfolio …</div><div className="ok">✓ boot complete</div></div>
+   <div className="prev"><b>Sohan Khedekar</b><span>// full stack developer</span><div className="pl"><i/><i/><i/></div></div></div>
+ </div>
+ <button className="hint" onClick=${power}>⏻ Press the CPU power button to start</button></div>`;
+}
+
+function App(){
+ const root=useRef(),[intro,setIntro]=useState(true),[mode,setMode]=useState('boot');
+ useEffect(()=>{document.body.style.overflow=intro?'hidden':''},[intro]);
+ const enter=()=>{setIntro(false);window.__hero&&window.__hero.restart();setTimeout(()=>ScrollTrigger.refresh(),60)};
+ const exit=()=>{window.scrollTo(0,0);setMode('exit');setIntro(true)};
+ useEffect(()=>{
+  if(RM)return;
+  const ctx=gsap.context(()=>{
+   gsap.to('.bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+   window.__hero=gsap.timeline({paused:true})
+    .from('.tagline',{y:20,opacity:0,duration:.5})
+    .from('.hero h1 .ch',{yPercent:100,rotateX:-90,opacity:0,stagger:.05,duration:.8,ease:'back.out(2)'},'-=.1')
+    .from('.hero p,.hero .btn',{y:24,opacity:0,stagger:.1,duration:.6},'-=.3')
+    .from('.stage>*',{scale:.85,opacity:0,stagger:.15,duration:.7,ease:'back.out(1.6)'},'-=.6');
+   gsap.to('.hero h1 .ch',{y:-8,stagger:{each:.08,repeat:-1,yoyo:true},duration:.9,ease:'sine.inOut',delay:2});
+   gsap.to('.dv-l',{rotation:-10,transformOrigin:'50% 0',y:-4,repeat:-1,yoyo:true,duration:.14});
+   gsap.to('.dv-r',{rotation:10,transformOrigin:'50% 0',y:-4,repeat:-1,yoyo:true,duration:.14,delay:.07});
+   gsap.to('.dv-head',{rotation:4,transformOrigin:'50% 90%',repeat:-1,yoyo:true,duration:1.6,ease:'sine.inOut'});
+   gsap.to('.dv-eyes',{scaleY:.1,transformOrigin:'50% 50%',repeat:-1,repeatDelay:2.8,yoyo:true,duration:.08});
+   gsap.to('.dv-bub',{opacity:1,y:-6,repeat:-1,yoyo:true,duration:1,repeatDelay:1.5});
+   gsap.to('.mq:not(.r) div',{xPercent:-50,repeat:-1,duration:40,ease:'none'});
+   gsap.fromTo('.mq.r div',{xPercent:-50},{xPercent:0,repeat:-1,duration:44,ease:'none'});
+   gsap.utils.toArray('h2').forEach(h=>gsap.from(h.querySelectorAll('.ch'),{y:60,rotate:10,opacity:0,stagger:.03,duration:.6,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
+   gsap.from('.about .txt p',{y:30,opacity:0,stagger:.15,duration:.7,scrollTrigger:{trigger:'.about',start:'top 80%'}});
+   gsap.from('.pills i',{scale:0,opacity:0,stagger:.015,duration:.35,ease:'back.out(3)',scrollTrigger:{trigger:'.about',start:'top 70%'}});
+   const mm=gsap.matchMedia();
+   mm.add('(min-width:800px)',()=>{const tr=document.querySelector('.track');
+    gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.work',start:'top top',pin:true,scrub:1,end:()=>'+='+(tr.scrollWidth-innerWidth),invalidateOnRefresh:true}})});
+   mm.add('(max-width:799px)',()=>gsap.utils.toArray('.card').forEach(c=>gsap.from(c,{y:60,opacity:0,duration:.7,scrollTrigger:{trigger:c,start:'top 90%'}})));
+   gsap.from('.ln',{scaleY:0,ease:'none',scrollTrigger:{trigger:'.tl',start:'top 75%',end:'bottom 60%',scrub:true}});
+   gsap.utils.toArray('.job').forEach(j=>gsap.from(j,{x:-50,opacity:0,duration:.7,scrollTrigger:{trigger:j,start:'top 85%'}}));
+   gsap.utils.toArray('.stats strong').forEach(s=>{const o={v:0};gsap.to(o,{v:+s.dataset.v,duration:2,ease:'power2.out',scrollTrigger:{trigger:s,start:'top 92%'},onUpdate:()=>s.textContent=(s.dataset.d?o.v.toFixed(1):Math.round(o.v))+(s.dataset.s||'')})});
+   gsap.from('.contact h2',{scale:.7,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.contact',start:'top 80%'}});
+  },root);
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  const cur=document.querySelector('.cur'),mx=gsap.quickTo(cur,'x',{duration:.25}),my=gsap.quickTo(cur,'y',{duration:.25});
+  const mv=e=>{mx(e.clientX);my(e.clientY)};addEventListener('pointermove',mv);
+  document.querySelectorAll('.btn').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.3,duration:.3})};b.onmouseleave=()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'})});
+  document.querySelectorAll('.card').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect();gsap.to(c,{rotateY:(e.clientX-r.left)/r.width*12-6,rotateX:6-(e.clientY-r.top)/r.height*12,transformPerspective:900,duration:.4})};c.onmouseleave=()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.6})});
+  return()=>{ctx.revert();removeEventListener('pointermove',mv)};
+ },[]);
+ const toggle=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme.includes('dark');d.dataset.theme=dark?'light':'dark';try{localStorage.setItem('t',d.dataset.theme)}catch(e){}};
+ const row=[...skills,...skills].map((s,i)=>html`<span key=${i}>${s} //</span>`);
+ return html`<div ref=${root}>
+  <div className="bar"/><div className="cur">▍</div>
+  <${CodeField}/>
+  ${intro?html`<${Intro} key=${mode} mode=${mode} onDone=${enter}/>`:html`<button className="exitf" onClick=${exit}>⏻ Exit</button>`}
+  <button className="tog" onClick=${toggle} aria-label="Switch light or dark theme">◐</button>
+  <main>
+   <header className="hero wrap">
+    <div>
+     <div className="tagline mono">// full stack developer · Mumbai</div>
+     <h1><${Split} t="Sohan"/><br/><span className="a"><${Split} t="Khedekar"/></span></h1>
+     <p>I build CRM platforms, REST APIs, Flutter apps and business automation, then deploy them on AWS. 3+ years shipping production software across MERN, Next.js and Flutter.</p>
+     <div className="btns"><a className="btn" href="#work">See my work</a><a className="btn o" href="mailto:khedekarsohan10@gmail.com">Email me</a></div>
+    </div>
+    <div className="stage"><${Dev}/><${Terminal}/></div>
+   </header>
+   <div className="mq"><div>${row}</div></div>
+   <div className="mq r"><div>${row}</div></div>
+   <section className="wrap" id="about">
+    <h2><small>whoami</small><${Split} t="About me"/></h2>
+    <div className="about">
+     <div className="txt">
+      <p>I’m a full stack developer with 3+ years of professional experience building production web apps, enterprise CRM admin panels, REST APIs and Flutter mobile apps.</p>
+      <p>Most of my work sits where business meets code: role-based admin panels, Excel and XLSX pipelines that replace manual reporting, WhatsApp Business API automation, and mobile apps that talk to hardware like fingerprint scanners.</p>
+      <p>I handle the full path from database design and SQL tuning to deployment on AWS EC2 and S3, including domains, hosting and pipelines.</p>
+      <p>B.E. in Information Technology, University of Mumbai (CGPA 8.6). Diploma in Computer Engineering, MSBTE. I speak English, Hindi and Marathi, and I also edit video and photos.</p>
+     </div>
+     <div>${groups.map(([t,s])=>html`<div className="grp" key=${t}><h3>${t}</h3><div className="pills">${s.map(x=>html`<i key=${x}>${x}</i>`)}</div></div>`)}</div>
+    </div>
+   </section>
+   <section className="work" id="work">
+    <div className="wrap"><h2><small>ls ./projects</small><${Split} t="Selected work"/></h2></div>
+    <div className="track">${projects.map(([t,y,d,pts,g])=>html`<article className="card" key=${t}><small>${y}</small><h3>${t}</h3><p>${d}</p><ul>${pts.map(p=>html`<li key=${p}>${p}</li>`)}</ul><div className="tags">${g.split(',').map(x=>html`<i key=${x}>${x}</i>`)}</div></article>`)}</div>
+   </section>
+   <section className="wrap">
+    <h2><small>git log --career</small><${Split} t="Experience"/></h2>
+    <div className="tl"><div className="ln"/>${jobs.map(([r,c,pts])=>html`<div className="job" key=${c}><h3>${r}</h3><em>${c}</em><ul>${pts.map(p=>html`<li key=${p}>${p}</li>`)}</ul></div>`)}</div>
+    <div className="stats">
+     <div><strong data-v="3" data-s="+">3+</strong>years of experience</div>
+     <div><strong data-v="8" data-s="+">8+</strong>projects shipped</div>
+     <div><strong data-v="4">4</strong>companies and roles</div>
+     <div><strong data-v="8.6" data-d="1">8.6</strong>B.E. CGPA</div>
+    </div>
+   </section>
+   <section className="contact wrap">
+    <h2><${Split} t="Let’s build"/></h2>
+    <p>Open to full stack and mobile roles. Send me a note and I’ll reply within a day.</p>
+    <div className="btns" style=${{justifyContent:'center'}}><a className="btn" href="mailto:khedekarsohan10@gmail.com">khedekarsohan10@gmail.com</a><a className="btn o" href="https://github.com/Skar200010">GitHub</a><button className="btn o" onClick=${exit}>⏻ Exit the screen</button></div>
+   </section>
+  </main>
+ </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
