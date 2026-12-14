@@ -2104,6 +2104,61 @@ main {
   transition: fill 0.7s var(--ease);
 }
 
+/* wall calendar */
+.cal-frame {
+  fill: var(--room-wood-2);
+  transition: fill 0.7s var(--ease);
+}
+
+.cal-paper {
+  fill: var(--bg-3);
+  stroke: var(--line);
+  transition: fill 0.7s var(--ease), stroke 0.7s var(--ease);
+}
+
+.cal-head {
+  fill: var(--teal);
+  transition: fill 0.7s var(--ease);
+}
+
+.cal-head-text {
+  fill: #07110f;
+}
+
+.cal-mute {
+  fill: var(--mute);
+  transition: fill 0.7s var(--ease);
+}
+
+.cal-ink {
+  fill: var(--ink);
+  transition: fill 0.7s var(--ease);
+}
+
+.cal-today {
+  fill: var(--amb);
+  transition: fill 0.7s var(--ease);
+}
+
+.cal-today-text {
+  fill: #16130d;
+}
+
+.cal-string {
+  stroke: var(--room-line);
+  transition: stroke 0.7s var(--ease);
+}
+
+.cal-ring {
+  stroke: var(--room-shade);
+  transition: stroke 0.7s var(--ease);
+}
+
+.cal-nail {
+  fill: var(--room-shade-2);
+  transition: fill 0.7s var(--ease);
+}
+
 .lamp-cone,
 .lamp-halo,
 .room-tint,

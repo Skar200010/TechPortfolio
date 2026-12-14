@@ -6,10 +6,28 @@ import { playGrab, playPull } from '../lib/sound'
 const mono = "'JetBrains Mono', monospace"
 const SCREEN_X = 945 / 1200
 const SCREEN_Y = 394 / 750
+const MONTHS = [
+  'JANUARY',
+  'FEBRUARY',
+  'MARCH',
+  'APRIL',
+  'MAY',
+  'JUNE',
+  'JULY',
+  'AUGUST',
+  'SEPTEMBER',
+  'OCTOBER',
+  'NOVEMBER',
+  'DECEMBER',
+]
+const WEEKDAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
 
 function istClock(date) {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
@@ -19,10 +37,21 @@ function istClock(date) {
   const hours = get('hour')
   const minutes = get('minute')
   const seconds = get('second')
+  const year = get('year')
+  const month = get('month') - 1
+  const day = get('day')
+  const firstWeekday = new Date(Date.UTC(year, month, 1)).getUTCDay()
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
   return {
     hours,
     minutes,
     seconds,
+    year,
+    month,
+    day,
+    monthName: MONTHS[month] ?? '',
+    firstWeekday,
+    daysInMonth,
     hourAngle: (hours % 12) * 30 + minutes * 0.5,
     minuteAngle: minutes * 6 + seconds * 0.1,
     secondAngle: seconds * 6,
@@ -42,24 +71,88 @@ function RoomClock({ mono }) {
   }, [])
   const clock = istClock(now)
 
+  const calendarDays = []
+  for (let i = 0; i < 42; i += 1) {
+    const dayNumber = i - clock.firstWeekday + 1
+    if (dayNumber < 1 || dayNumber > clock.daysInMonth) continue
+    const column = i % 7
+    const row = Math.floor(i / 7)
+    const x = 18 + column * 24
+    const y = 49 + row * 13
+    const isToday = dayNumber === clock.day
+    calendarDays.push(
+      <g key={dayNumber}>
+        {isToday && (
+          <rect x={x - 8} y={y - 7.5} width="16" height="11" rx="2" className="cal-today" />
+        )}
+        <text
+          x={x}
+          y={y}
+          textAnchor="middle"
+          fontFamily={mono}
+          fontSize="5.3"
+          fontWeight={isToday ? 700 : 500}
+          className={isToday ? 'cal-today-text' : 'cal-ink'}
+          opacity={isToday ? 1 : 0.82}
+        >
+          {dayNumber}
+        </text>
+      </g>,
+    )
+  }
+
   return (
-    <g transform="translate(1082 172)">
-      <circle r="34" fill="var(--bg-3)" stroke="var(--room-wood-2)" strokeWidth="5" />
-      <circle r="27" fill="none" style={{ stroke: 'var(--room-line)' }} strokeWidth="1" />
-      <g style={{ stroke: 'var(--ink)' }} strokeWidth="1.6" strokeLinecap="round">
-        <path d="M0 -27 V-23" />
-        <path d="M27 0 H23" />
-        <path d="M0 27 V23" />
-        <path d="M-27 0 H-23" />
+    <>
+      <g transform="translate(1082 172)">
+        <circle r="34" fill="var(--bg-3)" stroke="var(--room-wood-2)" strokeWidth="5" />
+        <circle r="27" fill="none" style={{ stroke: 'var(--room-line)' }} strokeWidth="1" />
+        <g style={{ stroke: 'var(--ink)' }} strokeWidth="1.6" strokeLinecap="round">
+          <path d="M0 -27 V-23" />
+          <path d="M27 0 H23" />
+          <path d="M0 27 V23" />
+          <path d="M-27 0 H-23" />
+        </g>
+        <line x1="0" y1="0" x2="0" y2="-14" style={{ stroke: 'var(--ink)' }} strokeWidth="2.6" strokeLinecap="round" transform={`rotate(${clock.hourAngle})`} />
+        <line x1="0" y1="0" x2="0" y2="-20" style={{ stroke: 'var(--amb)' }} strokeWidth="2" strokeLinecap="round" transform={`rotate(${clock.minuteAngle})`} />
+        <line x1="0" y1="7" x2="0" y2="-23" style={{ stroke: 'var(--red)' }} strokeWidth="1.2" strokeLinecap="round" transform={`rotate(${clock.secondAngle})`} />
+        <circle r="2.4" fill="var(--red)" />
+        <text x="0" y="45" textAnchor="middle" fontFamily={mono} fontSize="5.4" letterSpacing="0.9" fill="var(--mute)">
+          IST {clock.label}
+        </text>
       </g>
-      <line x1="0" y1="0" x2="0" y2="-14" style={{ stroke: 'var(--ink)' }} strokeWidth="2.6" strokeLinecap="round" transform={`rotate(${clock.hourAngle})`} />
-      <line x1="0" y1="0" x2="0" y2="-20" style={{ stroke: 'var(--amb)' }} strokeWidth="2" strokeLinecap="round" transform={`rotate(${clock.minuteAngle})`} />
-      <line x1="0" y1="7" x2="0" y2="-23" style={{ stroke: 'var(--red)' }} strokeWidth="1.2" strokeLinecap="round" transform={`rotate(${clock.secondAngle})`} />
-      <circle r="2.4" fill="var(--red)" />
-      <text x="0" y="45" textAnchor="middle" fontFamily={mono} fontSize="5.4" letterSpacing="0.9" fill="var(--mute)">
-        IST {clock.label}
-      </text>
-    </g>
+
+      {/* wall calendar — live month, today highlighted */}
+      <g transform="translate(690 278)" className="cal">
+        <title>
+          {clock.monthName} {clock.year} — today is {clock.day}
+        </title>
+        <circle cx="90" cy="-24" r="2" className="cal-nail" />
+        <line x1="90" y1="-22" x2="90" y2="-8" className="cal-string" strokeWidth="1.4" />
+        <rect x="2" y="3" width="180" height="132" rx="3" fill="#000" opacity="0.16" />
+        <rect width="180" height="132" rx="3" className="cal-frame" />
+        <rect x="6" y="6" width="168" height="120" rx="2" className="cal-paper" />
+        <rect x="6" y="6" width="168" height="23" rx="2" className="cal-head" />
+        <rect x="-5" y="-8" width="190" height="10" rx="3" className="cal-frame" />
+        <circle cx="30" cy="-3" r="2.4" fill="none" strokeWidth="1.4" className="cal-ring" />
+        <circle cx="150" cy="-3" r="2.4" fill="none" strokeWidth="1.4" className="cal-ring" />
+        <text x="14" y="21.5" fontFamily={mono} fontSize="7.2" fontWeight="700" letterSpacing="0.5" className="cal-head-text">
+          {clock.monthName} {clock.year}
+        </text>
+        <circle cx="141" cy="17.6" r="1.5" fill="#07110F" opacity="0.6" />
+        <text x="166" y="21" textAnchor="end" fontFamily={mono} fontSize="4.1" letterSpacing="0.4" className="cal-head-text" opacity="0.72">
+          TODAY
+        </text>
+        {WEEKDAYS.map((label, index) => (
+          <text key={`${label}-${index}`} x={18 + index * 24} y="37.5" textAnchor="middle" fontFamily={mono} fontSize="4" fontWeight="700" className="cal-mute">
+            {label}
+          </text>
+        ))}
+        {calendarDays}
+        <text x="90" y="123" textAnchor="middle" fontFamily={mono} fontSize="3.5" letterSpacing="0.6" className="cal-mute" opacity="0.67">
+          MUMBAI · IST
+        </text>
+      </g>
+    </>
   )
 }
 

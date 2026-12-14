@@ -17,13 +17,14 @@ npm run preview  # preview the build
 ## The flow
 
 1. The site opens inside Sohan's room. The lights are off, the monitor glows,
-   and the wall clock shows live Mumbai (IST) time.
+   and the wall clock shows live Mumbai (IST) time. A wall calendar shows the
+   current month and highlights today's date.
 2. **Grab the bead on the hanging cord and pull it down** to switch the room
    light on (or off). The cord stretches, snaps back, plays a small click, and
    the whole site follows the room light: dark mode = lights off, light mode =
    lights on. The choice is saved in `localStorage`.
-3. Click the laptop (or the **Step inside** button) to zoom through the screen
-   into the portfolio. The intro can be replayed from the contact section.
+3. Click the laptop (or use the shortcut) to zoom through the screen into the
+   portfolio. The intro can be replayed from the contact section.
 4. On the site, the same lamp hangs at the top-right as a quick theme switch,
    and the footer has an accessible lights toggle.
 
@@ -40,7 +41,8 @@ npm run preview  # preview the build
   rendered in a fixed layer (never clipped by the shelf).
 - Hero with a typing terminal and animated developer, skills marquee, about,
   pinned horizontal project gallery, career timeline, stats, contact, footer.
-- Live Mumbai clock in the nav and in the room.
+- Live Mumbai clock in the nav and in the room, plus a themed wall calendar
+  showing the current month with today's date highlighted.
 - Light/dark themes, sound toggle, custom cursor, spotlight, code-glyph canvas,
   scroll progress, reduced-motion support.
 - Fully responsive down to narrow phones.
