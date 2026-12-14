@@ -133,6 +133,11 @@ body.locked {
   overflow: hidden;
 }
 
+body.intro-open .cursor-dot,
+body.intro-open .cursor-ring {
+  display: none;
+}
+
 h1,
 h2,
 h3,
@@ -2159,6 +2164,21 @@ main {
   transition: fill 0.7s var(--ease);
 }
 
+.wall-glow,
+.floor-glow {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+  pointer-events: none;
+}
+
+.room.is-lit .wall-glow {
+  opacity: 0.9;
+}
+
+.room.is-lit .floor-glow {
+  opacity: 0.9;
+}
+
 .lamp-cone,
 .lamp-halo,
 .room-tint,
@@ -2253,16 +2273,18 @@ main {
 .cord-rope {
   transform-box: fill-box;
   transform-origin: 50% 0%;
+  will-change: transform;
 }
 
 .cord-path {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
+  pointer-events: none;
 }
 
 .lamp-shade {
   transform-box: fill-box;
-  transform-origin: 50% 0%;
+  /* pivot on the bulb so the cord top never detaches from the lamp */
+  transform-origin: 50% 85%;
+  will-change: transform;
 }
 
 .steam {
