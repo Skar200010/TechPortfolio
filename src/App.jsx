@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ThemeProvider } from './context/ThemeContext'
+import { useReducedMotion } from './hooks/useMumbaiClock'
 import BackgroundField from './components/BackgroundField'
 import Cursor from './components/Cursor'
 import ScrollProgress from './components/ScrollProgress'
@@ -16,11 +17,27 @@ import Experience from './components/Experience'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import RoomIntro from './components/RoomIntro'
+import Room3D from './three/Room3D'
+
+function supportsWebGL() {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(
+      window.WebGLRenderingContext &&
+        (canvas.getContext('webgl2') || canvas.getContext('webgl')),
+    )
+  } catch (e) {
+    return false
+  }
+}
 
 function Site() {
   const [introOpen, setIntroOpen] = useState(true)
   const [introMode, setIntroMode] = useState('boot')
   const [ready, setReady] = useState(false)
+  const [webgl] = useState(supportsWebGL)
+  const reducedMotion = useReducedMotion()
+  const use3D = webgl && !reducedMotion
 
   useEffect(() => {
     document.body.classList.toggle('locked', introOpen)
@@ -72,7 +89,11 @@ function Site() {
   }
 
   const replay = () => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    } catch (e) {
+      window.scrollTo(0, 0)
+    }
     setIntroMode('return')
     setIntroOpen(true)
   }
@@ -99,9 +120,12 @@ function Site() {
         <Footer onReplay={replay} />
       </main>
 
-      {introOpen && (
-        <RoomIntro mode={introMode} onEnter={closeIntro} onSkip={closeIntro} />
-      )}
+      {introOpen &&
+        (use3D ? (
+          <Room3D mode={introMode} onEnter={closeIntro} onSkip={closeIntro} />
+        ) : (
+          <RoomIntro mode={introMode} onEnter={closeIntro} onSkip={closeIntro} />
+        ))}
     </>
   )
 }
